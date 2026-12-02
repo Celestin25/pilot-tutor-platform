@@ -18,6 +18,8 @@ function Dashboard() {
   const [created, setCreated] = useState(null);
   const [msg, setMsg] = useState("");
 
+  const [openLink, setOpenLink] = useState(false);
+  useEffect(() => { fetch("/api/p/open").then((r) => r.json()).then((d) => setOpenLink(!!d.open)).catch(() => {}); }, []);
   const load = useCallback(async () => {
     const { status, data } = await aapi("/api/admin/sessions");
     if (status === 200) { setRows(data.rows); setServerNow(Date.parse(data.server_now)); setFetchedAt(performance.now()); }
@@ -79,6 +81,13 @@ function Dashboard() {
       <p className="eyebrow">Pilot study</p>
       <h1 className="title">Participants overview</h1>
       <hr className="rule" />
+      {openLink && (
+        <p className="notice" style={{ marginBottom: 18 }}>
+          <b>Open study link is on:</b> {typeof window !== "undefined" ? window.location.origin : ""}/join{" "}
+          <button className="secondary small" onClick={() => { navigator.clipboard?.writeText(window.location.origin + "/join"); setMsg("Open study link copied."); }}>Copy link</button>
+          <span className="small muted"> People who join this way appear below with batch "open link". Turn it off in Settings.</span>
+        </p>
+      )}
       <div className="stats">
         <div className="stat"><b>{stats.invited}</b>invited</div>
         <div className="stat"><b>{stats.pending}</b>awaiting approval</div>

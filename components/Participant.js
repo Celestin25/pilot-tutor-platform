@@ -43,6 +43,10 @@ export default function Participant({ code }) {
 
   useEffect(() => { refresh(true).catch(() => setNote("Cannot reach the server. Check your connection.")); }, [refresh]);
   useEffect(() => {
+    if (st && st.phase !== "invalid") { try { localStorage.setItem("pilot_study_code", code); } catch {} }
+    if (st?.phase === "invalid") { try { if (localStorage.getItem("pilot_study_code") === code) localStorage.removeItem("pilot_study_code"); } catch {} }
+  }, [st?.phase, code]);
+  useEffect(() => {
     if (st?.phase !== "waiting") return;
     const t = setInterval(() => refresh(false).catch(() => {}), 4000);
     return () => clearInterval(t);

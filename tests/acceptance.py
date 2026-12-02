@@ -170,5 +170,18 @@ r = apost("/api/admin/participants", {"action": "delete", "ids": ["P001"]}); ok(
 r = apost("/api/admin/participants", {"action": "delete", "ids": ["P001"], "force": True, "reason": "test"}); ok(r.get("deleted") == ["P001"], "forced delete works")
 s, d = post("/api/p/state", {"code": p1}); ok(s == 404, "deleted participant's code no longer works")
 
+# ---- open study link (no access code) ----
+s, d = post("/api/p/join", {}); ok(s == 403, "open link is off by default")
+cfg = aget("/api/admin/settings")["config"]
+apost("/api/admin/settings", dict(cfg, open_enrollment=1, require_ready_mark=0, max_open_participants=15))
+with cf.ThreadPoolExecutor(15) as ex: joins = list(ex.map(lambda _: post("/api/p/join", {}), range(15)))
+ids = [d["participant_id"] for s, d in joins if s == 200]
+ok(len(ids) == 15 and len(set(ids)) == 15, f"15 simultaneous joins get 15 different IDs ({ids[:3]}...)")
+s, d = post("/api/p/join", {}); ok(s == 403 and "full" in d["error"], "the cap stops further joins")
+code = joins[0][1]["code"]
+s, d = post("/api/p/start", {"code": code}); ok(d["phase"] == "active", "a joined participant can start straight away (no approval needed)")
+rows = {r["participant_id"]: r for r in aget("/api/admin/sessions")["rows"]}
+ok(all(rows[i]["batch_label"] == "open link" for i in ids), "joined participants are labelled 'open link' on the dashboard")
+
 print(f"\n{len(FAILS)} failure(s)")
 sys.exit(1 if FAILS else 0)
