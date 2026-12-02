@@ -55,7 +55,7 @@ function Settings() {
           <label style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 22 }}><input type="checkbox" style={{ width: "auto" }} checked={!!Number(cfg.open_enrollment)} onChange={set("open_enrollment")} /> Open study link: anyone with the link can join without an access code</label>
           {!!Number(cfg.open_enrollment) && (
             <>
-              <p className="notice small" style={{ margin: "6px 0 0" }}>Share this link: <b>{typeof window !== "undefined" ? window.location.origin : ""}/join</b><br />Each person who opens it gets a participant ID automatically. On the same device, opening it again continues the same session.{Number(cfg.require_ready_mark) ? " Because researcher approval is ticked above, new people will wait until you mark them ready." : ""}</p>
+              <p className="notice small" style={{ margin: "6px 0 0" }}>Share this link: <b>{typeof window !== "undefined" ? window.location.origin : ""}/join</b><br />Each person who opens it gets a participant ID automatically. On the same device, opening it again continues the same session. People who join through this link start straight away, even if researcher approval is ticked above (approval applies only to personal access codes).</p>
               <label>Maximum number of people through the open link (0 = no limit)</label>
               <input type="number" min={0} style={{ width: 160 }} value={cfg.max_open_participants ?? 0} onChange={set("max_open_participants")} />
             </>

@@ -16,7 +16,8 @@ export async function POST() {
       const n = await one(`SELECT COUNT(*) AS n FROM participants WHERE batch_label=? AND is_test=0`, [OPEN_LABEL]);
       if (Number(n.n) >= cap) return json({ error: "This study is full. Thank you for your interest." }, 403);
     }
-    const ready = !Number(cfg.require_ready_mark);
+    // People who come through the open link start straight away; researcher approval applies only to personal codes.
+    const ready = true;
     for (let attempt = 0; attempt < 5; attempt++) {
       const code = newAccessCode();
       const now = nowIso();

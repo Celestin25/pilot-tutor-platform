@@ -9,8 +9,9 @@ export const dynamic = "force-dynamic";
 export async function POST(req) {
   return withParticipant(req, async ({ body, p, run }) => {
     const cfg = await activeConfig();
-    if (p.access_status === "pending" && !Number(cfg.require_ready_mark)) {
-      await q(`UPDATE participants SET access_status='ready', preliminary_stage_verified_at=?, verification_method='not_required' WHERE participant_id=? AND access_status='pending'`, [nowIso(), p.participant_id]);
+    const openLink = p.batch_label === "open link";
+    if (p.access_status === "pending" && (openLink || !Number(cfg.require_ready_mark))) {
+      await q(`UPDATE participants SET access_status='ready', preliminary_stage_verified_at=?, verification_method=? WHERE participant_id=? AND access_status='pending'`, [nowIso(), openLink ? "open_link" : "not_required", p.participant_id]);
       p.access_status = "ready";
     }
     if (!run && p.access_status === "ready") run = await ensureRun(p);
