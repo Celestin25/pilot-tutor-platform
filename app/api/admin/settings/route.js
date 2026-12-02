@@ -15,7 +15,7 @@ export const GET = adminRoute(async (req) => {
   const cfg = await activeConfig();
   const history = await all(`SELECT config_id, prompt_version, created_at, created_by FROM study_config ORDER BY config_id DESC LIMIT 30`);
   const est = estimateSeconds(normalizeFlow(cfg.flow_json).flow);
-  return json({ config: cfg, history, estimated_seconds: est, anthropic_key_set: !!process.env.ANTHROPIC_API_KEY, mock: process.env.LLM_MOCK === "1" });
+  return json({ config: cfg, history, estimated_seconds: est, anthropic_key_set: !!process.env.ANTHROPIC_API_KEY, gemini_key_set: !!process.env.GEMINI_API_KEY, mock: process.env.LLM_MOCK === "1" });
 });
 
 export const POST = adminRoute(async (req, _ctx, admin) => {

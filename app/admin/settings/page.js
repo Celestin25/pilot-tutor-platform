@@ -45,6 +45,7 @@ function Settings() {
       {msg && <p className="notice">{msg}</p>}
       <p className="muted">Current version: <b>{meta.config?.prompt_version}</b> (saved {fmtTime(meta.config?.created_at)} by {meta.config?.created_by}). Each save creates a new frozen version; sessions copy their settings when created, so changes never affect sessions already allocated.</p>
       {!meta.anthropic_key_set && cfg.provider === "anthropic" && !meta.mock && <p className="error">ANTHROPIC_API_KEY is not set on the server. The tutor cannot reply until it is added in Vercel (Settings, Environment Variables).</p>}
+      {!meta.gemini_key_set && cfg.provider === "gemini" && !meta.mock && <p className="error">GEMINI_API_KEY is not set on the server. The tutor cannot reply until it is added in Vercel (Settings, Environment Variables) and the project is redeployed.</p>}
       {meta.mock && <p className="warn">LLM_MOCK=1 is set: the tutor returns simulated replies (for testing only).</p>}
       <div className="grid2">
         <div className="panel">
@@ -65,6 +66,7 @@ function Settings() {
           <label>Provider</label>
           <select value={cfg.provider} onChange={set("provider")}>
             <option value="anthropic">anthropic (Claude API)</option>
+            <option value="gemini">gemini (Google Gemini API; set GEMINI_API_KEY)</option>
             <option value="openai_compatible">openai_compatible (e.g. hosted Llama; set LLM_BASE_URL / LLM_API_KEY)</option>
             <option value="mock">mock (testing only)</option>
           </select>

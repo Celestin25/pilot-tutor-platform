@@ -13,6 +13,7 @@ Stack: Next.js (Vercel) - Turso / libSQL (SQLite) - Claude API (or any OpenAI-co
 | `ANTHROPIC_API_KEY` | Claude API key — server only, never sent to the browser |
 | `ADMIN_PASSWORD` | Researcher dashboard password |
 | `ADMIN_SESSION_SECRET` | Long random string used to sign admin cookies |
+| `GEMINI_API_KEY` | Google Gemini API key — only for provider `gemini` |
 | `LLM_BASE_URL`, `LLM_API_KEY` | Only for provider `openai_compatible` |
 | `LLM_MOCK` | `1` = simulated tutor replies (testing only) |
 
