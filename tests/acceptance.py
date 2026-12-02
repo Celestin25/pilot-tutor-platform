@@ -171,7 +171,6 @@ r = apost("/api/admin/participants", {"action": "delete", "ids": ["P001"], "forc
 s, d = post("/api/p/state", {"code": p1}); ok(s == 404, "deleted participant's code no longer works")
 
 # ---- open study link (no access code) ----
-s, d = post("/api/p/join", {}); ok(s == 403, "open link is off by default")
 cfg = aget("/api/admin/settings")["config"]
 apost("/api/admin/settings", dict(cfg, open_enrollment=1, require_ready_mark=0, max_open_participants=15))
 with cf.ThreadPoolExecutor(15) as ex: joins = list(ex.map(lambda _: post("/api/p/join", {}), range(15)))

@@ -10,7 +10,7 @@ const OPEN_LABEL = "open link";
 export async function POST() {
   try {
     const cfg = await activeConfig();
-    if (!Number(cfg.open_enrollment)) return json({ error: "This study link is not open. Please ask a researcher for your personal link." }, 403);
+    // The open study link (/join) is always on; only the optional cap can stop new joins.
     const cap = Number(cfg.max_open_participants) || 0;
     if (cap > 0) {
       const n = await one(`SELECT COUNT(*) AS n FROM participants WHERE batch_label=? AND is_test=0`, [OPEN_LABEL]);
